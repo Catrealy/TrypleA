@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tur 3D Rumah 6 × 11,5 m</title>
+<meta name="claude:search" content="Tur 3D animasi rumah minimalis modern berukuran 6 × 11,5 meter lengkap dengan interior. Pengunjung memutar tur otomatis, memilih ruangan, dan memutar pandangan.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f5f6;--ink:#24272d;--wood:#8a4b2c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d2127;--ink:#eceef0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1d2127;--ink:#eceef0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}
+#v{flex:1;min-height:0;position:relative;touch-action:none}canvas{display:block;position:absolute}
+h1{font-size:17px;margin:10px 14px 2px}#n{margin:0 14px 8px;min-height:1.3em}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 12px}
+button{font:inherit;white-space:nowrap;border:1px solid var(--ink);background:none;color:inherit;padding:7px 12px;border-radius:4px;cursor:pointer}
+button.on{background:var(--wood);border-color:var(--wood);color:#fff}
+</style></head><body>
+<h1>Rumah minimalis 6 × 11,5 m</h1><div id="n">Memuat…</div>
+<div id="v"></div><nav id="b"></nav>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const T=THREE,V=document.getElementById('v');
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;V.appendChild(R.domElement);
+const S=new T.Scene();S.background=new T.Color('#bcd6ee');
+const C=new T.PerspectiveCamera(55,1,.1,200);
+S.add(new T.HemisphereLight('#fff','#8d8478',.75));
+const sun=new T.DirectionalLight('#fff0dc',.65);sun.position.set(-8,16,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.001;
+Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14});S.add(sun);
+const M={},mat=c=>M[c]||(M[c]=new T.MeshLambertMaterial({color:c}));
+const roof=new T.Group(),labels=new T.Group();S.add(roof,labels);
+function add(m,g){m.castShadow=m.receiveShadow=true;(g||S).add(m);return m}
+// box: pusat x,z; y = alas
+function B(x,y,z,w,h,d,c,g){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c));m.position.set(x,y+h/2,z);return add(m,g)}
+function Cy(x,y,z,r,h,c){const m=new T.Mesh(new T.CylinderGeometry(r,r*.85,h,20),mat(c));m.position.set(x,y+h/2,z);return add(m)}
+function ball(x,y,z,r,c){const m=new T.Mesh(new T.IcosahedronGeometry(r,1),mat(c));m.position.set(x,y,z);return add(m)}
+const W='#f3f1ec',K='#22252a',WD='#8a4b2c',SL='#34373f';
+// lahan, jalan, fondasi
+B(0,-.75,1,22,.1,26,'#a9a69d');B(0,-.66,10.2,22,.02,4,'#55585e');B(0,-.63,10.2,8,.01,.12,'#fff');
+B(-1,-.65,-9,10,.02,6,'#7fa25a');B(1.8,-.65,6.6,2.4,.12,1.9,'#6f9448');
+B(0,-.65,0,6,.63,11.5,'#d8d4cc');
+function floor(a,b,c,d,col){B((a+c)/2,-.02,(b+d)/2,c-a,.025,d-b,col)}
+floor(-3,-5.75,1.1,-3.6,'#cfcac0');floor(1.1,-5.75,3,-2.3,'#9fc0c4');floor(-3,-3.6,-.4,-1.6,'#4f8a70');
+floor(-3,-1.6,-.4,1.4,'#c79a6b');floor(-.4,1.2,.5,1.4,'#e4ddd0');floor(-.4,-5.75+2.15,3,1.2,'#e4ddd0');floor(.5,1.2,3,5.2,'#c79a6b');
+floor(-3,1.4,.5,4.6,'#ded6c8');floor(-3,4.6,.5,5.75,'#b9b4aa');
+// dinding lurus (sumbu x atau z)
+function wall(x1,z1,x2,z2,y=0,h=3,col=W){B((x1+x2)/2,y,(z1+z2)/2,Math.abs(x2-x1)+.12,h,Math.abs(z2-z1)+.12,col)}
+function lintel(a,b,c,d){wall(a,b,c,d,2.2,.8)}
+// luar
+wall(-3,-5.75,3,-5.75);wall(3,-5.75,3,5.2);
+wall(-3,-5.75,-3,-5);lintel(-3,-5,-3,-4.1);wall(-3,-4.1,-3,-.6);wall(-3,-.6,-3,.5,0,.9);wall(-3,-.6,-3,.5,2.2,.8);wall(-3,.5,-3,4.6);
+B(-3,.9,-.05,.04,1.3,1.1,'#8fb4c9');
+// WC & kamar mandi
+wall(1.1,-5.75,1.1,-5.3);lintel(1.1,-5.3,1.1,-4.55);wall(1.1,-4.55,1.1,-3.5);lintel(1.1,-3.5,1.1,-2.7);wall(1.1,-2.7,1.1,-2.3);
+wall(1.1,-4.3,3,-4.3);wall(1.1,-2.3,3,-2.3);
+// tempat sholat & kamar 1
+wall(-3,-3.6,-.4,-3.6);wall(-.4,-3.6,-.4,-1.6);wall(-3,-1.6,-1.5,-1.6);lintel(-1.5,-1.6,-.6,-1.6);wall(-.6,-1.6,-.4,-1.6);
+wall(-.4,-1.3,-.4,-1.3);lintel(-.4,-1.3,-.4,-.4);wall(-.4,-.4,-.4,1.4);wall(-3,1.4,-.4,1.4);
+// kamar 2 (pintu ganda) & ruang tamu
+wall(.5,1.2,.9,1.2);lintel(.9,1.2,2.6,1.2);wall(2.6,1.2,3,1.2);wall(.5,1.2,.5,5.2);
+// depan: pintu ganda kayu & jendela hitam
+wall(-3,4.6,-2.6,4.6);wall(-.4,4.6,.5,4.6);wall(-2.6,4.6,-.4,4.6,2.8,.2);
+for(const s of[-1,1]){const x=-1.5+s*.53;B(x,0,4.6,1.02,2.25,.08,WD);for(let i=-2;i<3;i++)B(x+i*.19,0,4.65,.05,2.25,.03,'#6d3820');B(-1.5+s*.09,.8,4.7,.04,.6,.04,'#ccc')}
+B(-1.5,2.3,4.6,2.2,.5,.06,K);B(-1.5,2.37,4.63,2.05,.36,.03,'#a9c6d6');
+wall(0,5.2,.5,5.2);wall(2,5.2,3,5.2);wall(.5,5.2,2,5.2,0,.7);wall(.5,5.2,2,5.2,2.8,.2);
+const gl=new T.Mesh(new T.BoxGeometry(1.5,2.1,.03),new T.MeshLambertMaterial({color:'#bfe0f0',transparent:true,opacity:.35}));gl.position.set(1.25,1.75,5.2);S.add(gl);
+for(const x of[.5,1.25,2])B(x,.7,5.25,.07,2.1,.08,K);for(const y of[.7,2.22,2.76])B(1.25,y,5.25,1.57,.07,.08,K);
+B(.68,.75,5.1,.28,1.5,.04,'#e9e2d5');B(1.82,.75,5.1,.28,1.5,.04,'#e9e2d5');
+for(let x=2.25;x<3;x+=.14)B(x,0,5.3,.07,3,.09,SL);
+// atap, kanopi, lantai atas (fasad)
+B(0,3,-.3,6.2,.12,11,'#e9e7e2',roof);
+B(0,3,5.45,6.4,.32,.9,W,roof);B(-1.5,2.96,5.2,2.9,.05,1.2,WD,roof);
+for(let x=-2.8;x<-.1;x+=.18)B(x,2.93,5.2,.04,.04,1.2,'#6d3820',roof);
+for(const x of[-2.2,-1.5,-.8])B(x,2.91,5.3,.1,.03,.1,'#fff6c8',roof);
+B(-3,0,5.6,.18,3,.3,W);
+B(-1.6,3.32,4.4,2.8,.5,.2,W,roof);B(.7,3.32,4.3,2.2,1.3,1.4,W,roof);B(.7,3.55,5.02,1.9,.3,.04,K,roof);
+B(2.4,3.32,4.4,1.3,1.6,1.3,SL,roof);for(let x=1.8;x<3.05;x+=.13)B(x,3.32,5.08,.06,1.6,.06,'#1d1f25',roof);
+// tangga depan, taman, pagar, tangga samping
+for(let i=0;i<4;i++)B(-1.5,-.65,5.9+i*.3,3,.62-i*.15,.32,i%2?'#a8774f':'#8d8780');
+for(let i=0;i<16;i++)ball(.3+i*.17,-.4+(i%3)*.06,6+(i%2)*.4,.22,i%2?'#5d8a47':'#7ea35e');
+Cy(2.4,-.5,5.8,.06,1.6,'#6b4a32');for(const p of[[2.4,1.3,.4],[2.15,.9,.3],[2.65,1.65,.28]])ball(p[0],p[1],5.8,p[2],'#5f8c4a');
+function pot(x,z){Cy(x,0,z,.18,.35,'#b0623f');ball(x,.6,z,.28,'#4f7d3e')}pot(-2.7,5);pot(-.3,5);
+for(const x of[-5.6,4.4]){B(x,-.65,1,.14,2.2,11,'#ece9e3');B(x,-.65,6.6,.55,2.8,.55,W);B(x,2.15,6.6,.7,.25,.7,'#b96a4c')}
+B(-3.9,-.65,-4.75,1.7,.65,2,'#b4b0a8');for(let i=0;i<4;i++)B(-4.3,-.65,-3.6+i*.3,.9,.52-i*.13,.3,i%2?'#a8774f':'#b4b0a8');
+for(let z=-5.7;z<-3.7;z+=.48)B(-4.7,0,z,.05,.9,.05,K);B(-4.7,.9,-4.74,.07,.06,2,WD);for(let i=0;i<4;i++)B(-4.7,.52-i*.13-.65,-3.6+i*.3,.05,.9,.05,K);
+B(-3.45,0,-5.04,.85,2.15,.06,WD);
+for(const t of[[-7,-6],[-7,0],[6,-4],[6.5,2],[2,-9]]){Cy(t[0],-.65,t[1],.15,2,'#6b4a32');ball(t[0],2.2,t[1],1.3,'#6c9453')}
+// ---- interior ----
+function bed(x,z,w){B(x,0,z,w,.3,2,WD);B(x,.3,z,w-.08,.22,1.92,'#fff');B(x,.53,z+.3,w-.04,.06,1.3,'#56708c');B(x,.52,z-.7,w*.7,.14,.4,'#f0e3cc');B(x,0,z-1.02,w,1.1,.1,WD)}
+function table(x,z,w,d,h){B(x,h,z,w,.07,d,WD);for(const a of[-1,1])for(const b of[-1,1])B(x+a*(w/2-.08),0,z+b*(d/2-.08),.07,h,.07,K)}
+// dapur
+B(-1.3,0,-5.4,3,.85,.55,'#5c6b66');B(-1.3,.85,-5.4,3.05,.06,.6,'#ddd');B(-1.3,1.7,-5.55,3,.7,.3,WD);
+B(-2,.91,-5.4,.6,.04,.45,K);for(const x of[-2.15,-1.85])Cy(x,.95,-5.4,.1,.03,'#666');B(-.6,.9,-5.4,.55,.03,.38,'#8b98a0');B(.55,0,-5.35,.65,1.8,.65,'#c9ced2');
+// WC
+Cy(2.45,0,-5.1,.22,.4,'#fff');B(2.75,0,-5.1,.2,.8,.5,'#fff');B(1.6,.8,-5.6,.4,.12,.3,'#fff');
+// kamar mandi
+B(2.5,0,-3.8,.8,.75,.8,'#5f93a8');B(2.5,.73,-3.8,.66,.03,.66,'#bfe6f2');Cy(2.9,1,-2.9,.03,1.1,'#bbb');Cy(2.75,2.1,-2.9,.14,.04,'#bbb');Cy(2,.75,-3.8,.12,.14,'#e06b4a');
+// tempat sholat
+for(const x of[-2.3,-1.3]){B(x,.01,-2.6,.65,.02,1.2,'#8c2f39');B(x,.03,-2.75,.4,.01,.6,'#d9b66a')}
+B(-2.85,1.2,-2.6,.2,.05,1.2,WD);for(let i=0;i<4;i++)B(-2.85,1.25,-2.9+i*.12,.16,.3,.08,i%2?'#1f5c43':'#b8893d');
+// kamar 1
+bed(-2.25,-.3,1.2);B(-.85,0,1.05,.7,2,.55,WD);table(-1.15,1.05,.8,.5,.72);
+// kamar 2
+bed(1.4,3.7,1.5);B(2.65,0,2.4,.55,2.2,1.6,'#d9cbb5');B(2.2,0,4.6,.45,.5,.45,WD);Cy(2.2,.5,4.6,.12,.25,'#ffe2a3');
+// ruang tamu
+B(-2.55,0,2.9,.75,.42,2,'#7b8794');B(-2.86,.42,2.9,.18,.5,2,'#6a7683');for(const z of[2.35,3.45])B(-2.6,.42,z,.2,.35,.45,'#c9854f');
+B(-1.4,.01,2.9,1.5,.02,1.9,'#d8c3a0');table(-1.4,2.9,.6,1,.38);B(.28,0,2.9,.25,.45,1.8,WD);B(.38,.8,2.9,.05,.8,1.3,K);
+// ruang keluarga
+B(.45,0,-.5,.7,.42,1.8,'#56708c');B(.16,.42,-.5,.16,.48,1.8,'#465d78');
+B(2.75,0,-.5,.35,.45,1.8,WD);B(2.9,.85,-.5,.05,.85,1.4,K);B(1.6,.01,-.5,1.4,.02,1.8,'#c9785a');table(1.55,-.5,.55,.9,.38);pot(2.65,.8);
+for(const p of[[-1,-4.6],[1.5,-1],[-1.5,3],[1.5,3],[-1.6,-.2]]){const l=new T.PointLight('#ffdcae',.25,5);l.position.set(p[0],2.6,p[1]);S.add(l)}
+// label denah
+function label(t,x,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='rgba(30,33,40,.85)';g.fillRect(0,0,256,64);g.fillStyle='#fff';g.font='600 28px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(t,128,33);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.position.set(x,3.3,z);s.scale.set(1.6,.4,1);labels.add(s)}
+[['Dapur',-1,-4.7],['WC',2.1,-5.1],['K. Mandi',2.1,-3.3],['T. Sholat',-1.7,-2.6],['Kamar 1',-1.6,-.1],['R. Keluarga',1.5,-.5],['R. Tamu',-1.5,2.9],['Kamar 2',1.5,3.2],['Teras',-1.5,5.3]].forEach(a=>label(...a));
+// ---- adegan: nama, teks, posisi kamera, target ----
+const sc=[
+['Depan','Fasad: pintu ganda kayu, jendela tinggi, kisi gelap',[-1,1.8,16],[0,1.4,3]],
+['Sudut','Tampak sudut dengan tangga samping',[-10,4,13],[0,1,1]],
+['Denah 3D','Atap dibuka untuk melihat seluruh tata ruang',[0,17,8],[0,0,0]],
+['R. Tamu','Ruang tamu 3 × 3,5 m',[-.5,2,4.3],[-2,.6,2.2]],
+['Akses','Jalan masuk dari ruang tamu ke ruang keluarga',[-.5,2.4,3.6],[.1,.6,0]],
+['R. Keluarga','Ruang keluarga dan akses pintu',[2,2.1,1],[.8,.6,-1.5]],
+['Kamar 2','Kamar 2 ukuran 3 × 4 m',[.3,2.3,1.5],[1.7,.5,4]],
+['Kamar 1','Kamar 1 ukuran 3 × 3 m',[-.25,2.3,-1.35],[-2.1,.4,.4]],
+['T. Sholat','Tempat sholat',[-.65,2.2,-1.85],[-2.3,.2,-2.9]],
+['Dapur','Dapur menghadap halaman belakang',[.8,2,-3.8],[-1.6,.8,-5.4]],
+['K. Mandi','Kamar mandi dengan bak air',[1.3,2.6,-2.5],[2.5,.4,-3.7]],
+['Tangga','Tangga samping tersambung ke pintu dapur lewat bordes',[-8,4,-.8],[-3.4,0,-4]]];
+const nav=document.getElementById('b'),btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;nav.appendChild(b);return b};
+const v=a=>new T.Vector3(...a);
+let i=0,t=0,dur=2.6,auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,yaw=0,pit=0,zoom=1;
+const P=v([-12,9,22]),Q=v([0,1,0]),p0=P.clone(),q0=Q.clone();
+function go(n){i=n;t=0;p0.copy(P);q0.copy(Q);yaw=pit=0;zoom=1;document.getElementById('n').textContent=sc[n][1];bs.forEach((b,k)=>b.classList.toggle('on',k===n))}
+const play=btn('',()=>{auto=!auto;sync()}),sync=()=>play.textContent=auto?'Jeda tur':'Putar tur';
+const bs=sc.map((s,n)=>btn(s[0],()=>{auto=false;sync();go(n)}));sync();go(0);
+let last=null;V.onpointerdown=e=>{last=[e.clientX,e.clientY];V.setPointerCapture(e.pointerId);auto=false;sync()};V.onpointerup=V.onpointercancel=()=>last=null;
+V.onpointermove=e=>{if(!last)return;yaw-=(e.clientX-last[0])*.008;pit=Math.max(-.6,Math.min(.9,pit+(e.clientY-last[1])*.006));last=[e.clientX,e.clientY]};
+V.addEventListener('wheel',e=>{zoom=Math.max(.5,Math.min(1.8,zoom*(1+e.deltaY*.001)))},{passive:true});
+function size(){const w=V.clientWidth,h=V.clientHeight;R.setSize(w,h);C.aspect=w/h;C.fov=w<h?72:55;C.updateProjectionMatrix()}addEventListener('resize',size);size();
+const clock=new T.Clock(),sp=new T.Spherical(),o=new T.Vector3();
+(function loop(){requestAnimationFrame(loop);const d=Math.min(clock.getDelta(),.05);t+=d;
+let k=Math.min(t/dur,1);const e=k*k*(3-2*k);
+P.lerpVectors(p0,v(sc[i][2]),e);Q.lerpVectors(q0,v(sc[i][3]),e);
+if(i>2)P.y+=Math.sin(Math.PI*e)*6; // melayang antar ruang agar tidak menembus dinding
+if(auto&&t>dur+2.8)go((i+1)%sc.length);
+const drift=auto&&k===1&&i<3?(t-dur)*.05:0;
+sp.setFromVector3(o.copy(P).sub(Q));sp.theta+=yaw+drift;sp.phi=Math.max(.1,Math.min(1.55,sp.phi-pit));sp.radius*=zoom;
+C.position.setFromSpherical(sp).add(Q);C.lookAt(Q);
+roof.visible=i<2&&C.position.y<9;labels.visible=i===2&&k>.7;
+R.render(S,C)})();
+</script></body></html>
